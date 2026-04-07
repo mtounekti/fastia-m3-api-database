@@ -63,7 +63,7 @@ clients (id, nom, prenom, age, sexe, taille, poids, sport_licence, smoker, natio
 git clone https://github.com/TON_USERNAME/fastia-m3-api-database.git
 cd fastia-m3-api-database
 
-# 2. créer et activer l'environnement virtuel
+# 2. réer et activer l'environnement virtuel
 python3 -m venv .venv
 source .venv/bin/activate
 
@@ -73,10 +73,13 @@ pip install -r requirements.txt
 # 4. créer la base de données
 python3 scripts/create_db.py
 
-# 5. importer les données CSV
+# 5. nettoyer le CSV source
+python3 scripts/clean_data.py
+
+# 6. importer les données nettoyées en base
 python3 scripts/import_data.py
 
-# 6. lancer l'API
+# 7. lancer l'API
 uvicorn app.main:app --reload
 ```
 
@@ -166,11 +169,11 @@ La meilleure configuration combine :
 
 ### Métriques finales (jeu de test)
 
-| Métrique | Valeur |
-|---|---|
-| MAE (erreur absolue moyenne) | ~4 200 € |
-| RMSE (écart quadratique moyen) | ~6 700 € |
-| R² (coefficient de détermination) | ~0.64 |
+| Métrique | Valeur | Note |
+|---|---|---|
+| MAE  | 0.64 | espace log (log1p) |
+| RMSE | 0.99 | espace log (log1p) |
+| R²   | 0.6592 | coefficient de détermination |
 
 ### Analyse des résultats
 

@@ -180,7 +180,6 @@ class ReseauPret(nn.Module):
             # Couche 3
             nn.Linear(64, 32),
             nn.ReLU(),
-            nn.Dropout(0.2), # de 0.2 -> 0.3
             # Couche de sortie
             nn.Linear(32, 1)
         )
