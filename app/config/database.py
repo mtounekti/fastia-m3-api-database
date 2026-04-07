@@ -22,10 +22,6 @@ Base = declarative_base()
 
 
 def get_db():
-    """
-    générateur de session de base de données.
-    utilisé comme dépendance FastAPI pour injecter la session dans les routes.
-    """
     db = SessionLocal()
     try:
         yield db
