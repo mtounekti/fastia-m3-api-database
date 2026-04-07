@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+sqlalchemy
+alembic
+pandas
+numpy
+scikit-learn
+torch
+matplotlib
+pydantic
+python-dotenv
